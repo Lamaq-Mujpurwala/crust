@@ -1,0 +1,11 @@
+# Build artifacts
+/target
+/data
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Docs
+*.md

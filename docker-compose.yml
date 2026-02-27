@@ -1,0 +1,22 @@
+# docker-compose.yml — Run RustChat server with persistent storage
+#
+# Usage:
+#   docker compose up --build        # Build and start
+#   docker compose up -d             # Start in background
+#   docker compose down              # Stop
+#   docker compose logs -f           # View logs
+#
+# Data persists in the ./data/ directory on your host machine.
+# Even if you destroy the container, users/rooms/messages survive.
+
+services:
+  server:
+    build: .
+    ports:
+      - "8080:8080"           # Host:Container — clients connect to localhost:8080
+    volumes:
+      - ./data:/app/data      # Persist sled database to host filesystem
+    environment:
+      - RUSTCHAT_DB_PATH=/app/data/chat.db
+      - RUSTCHAT_BIND=0.0.0.0:8080
+    restart: unless-stopped   # Auto-restart on crash or host reboot

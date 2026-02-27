@@ -1,0 +1,17 @@
+# Compiled output
+/target
+
+# Runtime database (contains user data — never commit)
+/data
+
+# Binary files that have source equivalents
+*.pdf
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
